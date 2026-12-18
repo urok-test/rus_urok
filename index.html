@@ -1,753 +1,712 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Тест: Правописание безударных окончаний имён существительных (4 класс)</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #f1f5f9;
-      color: #1e293b;
-      line-height: 1.5;
-      padding: 20px 16px 60px;
-    }
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-    .card {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-      border: 1px solid #e2e8f0;
-    }
-    .badge {
-      display: inline-block;
-      background-color: #dbeafe;
-      color: #1d4ed8;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    h1 {
-      font-size: 22px;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 6px;
-      line-height: 1.3;
-    }
-    .subtitle {
-      font-size: 14px;
-      color: #64748b;
-    }
-    .start-label {
-      display: block;
-      font-size: 15px;
-      font-weight: 600;
-      margin-bottom: 10px;
-      color: #1e293b;
-    }
-    .start-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .name-input {
-      flex: 1;
-      min-width: 220px;
-      padding: 12px 14px;
-      font-size: 15px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      outline: none;
-      transition: border-color 0.2s;
-      color: #0f172a;
-      background: #ffffff;
-    }
-    .name-input:focus {
-      border-color: #2563eb;
-    }
-    .name-input:disabled {
-      background-color: #f8fafc;
-      color: #475569;
-    }
-    .btn-primary {
-      background-color: #1d4ed8;
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 22px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.2s, transform 0.1s;
-    }
-    .btn-primary:hover:not(:disabled) {
-      background-color: #1e40af;
-    }
-    .btn-primary:active:not(:disabled) {
-      transform: scale(0.99);
-    }
-    .btn-primary:disabled {
-      background-color: #94a3b8;
-      cursor: not-allowed;
-    }
-    .helper-text {
-      font-size: 13px;
-      color: #64748b;
-      margin-top: 8px;
-    }
-    .error-msg {
-      color: #dc2626;
-      font-size: 13px;
-      font-weight: 500;
-      margin-top: 8px;
-      display: none;
-    }
-    .locked-notice {
-      background-color: #fef2f2;
-      border: 1px solid #fecaca;
-      color: #991b1b;
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 500;
-      margin-top: 12px;
-      display: none;
-    }
-    .question-card.locked {
-      opacity: 0.65;
-    }
-    .q-number {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #2563eb;
-      margin-bottom: 6px;
-    }
-    .q-text {
-      font-size: 16px;
-      font-weight: 600;
-      color: #0f172a;
-      margin-bottom: 16px;
-    }
-    .options-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    @media (max-width: 560px) {
-      .options-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-    .option-btn {
-      text-align: left;
-      background-color: #f8fafc;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 15px;
-      color: #1e293b;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      font-family: inherit;
-    }
-    .option-btn:hover:not(:disabled) {
-      background-color: #eff6ff;
-      border-color: #93c5fd;
-    }
-    .option-btn:disabled {
-      cursor: default;
-    }
-    .option-btn.correct {
-      background-color: #dcfce7;
-      border-color: #16a34a;
-      color: #14532d;
-      font-weight: 600;
-    }
-    .option-btn.wrong {
-      background-color: #fee2e2;
-      border-color: #dc2626;
-      color: #7f1d1d;
-      font-weight: 600;
-    }
-    .explanation {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 14px;
-      display: none;
-    }
-    .explanation.correct {
-      display: block;
-      background-color: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      color: #166534;
-    }
-    .explanation.wrong {
-      display: block;
-      background-color: #fef2f2;
-      border: 1px solid #fecaca;
-      color: #991b1b;
-    }
-    .result-card {
-      display: none;
-      border: 2px solid #2563eb;
-      background-color: #ffffff;
-    }
-    .result-card.visible {
-      display: block;
-    }
-    .result-title {
-      font-size: 19px;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 14px;
-    }
-    .score-banner {
-      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-      border: 1.5px solid #93c5fd;
-      border-radius: 14px;
-      padding: 18px 20px;
-      margin-bottom: 16px;
-      text-align: center;
-    }
-    .score-banner-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: #1e40af;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 4px;
-    }
-    .score-banner-main {
-      font-size: 28px;
-      font-weight: 800;
-      color: #0f172a;
-      line-height: 1.2;
-    }
-    .score-banner-sub {
-      font-size: 14px;
-      color: #334155;
-      margin-top: 4px;
-    }
-    .progress-wrap {
-      width: 100%;
-      height: 10px;
-      background-color: #cbd5e1;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 12px;
-    }
-    .progress-fill {
-      height: 100%;
-      background-color: #1d4ed8;
-      width: 0%;
-      transition: width 0.5s ease;
-    }
-    .result-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    @media (max-width: 480px) {
-      .result-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-    .result-item {
-      background: #f8fafc;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid #e2e8f0;
-    }
-    .result-label {
-      font-size: 12px;
-      color: #64748b;
-      margin-bottom: 2px;
-    }
-    .result-value {
-      font-size: 16px;
-      font-weight: 700;
-      color: #0f172a;
-    }
-    .copy-status {
-      margin-top: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      color: #16a34a;
-      display: none;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Окружающий мир, 4 класс — Тест: «Моря»</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  body {
+    background-color: #eef5f9;
+    color: #1e293b;
+    line-height: 1.5;
+    padding: 20px 15px 60px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .header-card {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: #ffffff;
+    padding: 28px 24px;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.2);
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .subject-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+  .header-card h1 {
+    font-size: 28px;
+    font-weight: 700;
+  }
+  .login-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .login-card input {
+    flex: 1 1 260px;
+    padding: 12px 16px;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .login-card input:focus {
+    border-color: #0284c7;
+  }
+  .login-card input:disabled {
+    background-color: #f1f5f9;
+    color: #475569;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background-color: #0284c7;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: #0369a1;
+  }
+  .btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .btn-primary:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+  }
+  .question-card {
+    background: #ffffff;
+    padding: 22px 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 18px;
+    transition: opacity 0.3s;
+  }
+  .question-card.locked {
+    opacity: 0.7;
+  }
+  .question-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: #0f172a;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option-btn {
+    text-align: left;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    color: #1e293b;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .option-btn:hover:not(:disabled) {
+    background: #e0f2fe;
+    border-color: #7dd3fc;
+  }
+  .option-btn:disabled {
+    cursor: not-allowed;
+  }
+  .option-btn.correct {
+    background-color: #dcfce7;
+    border-color: #22c55e;
+    color: #14532d;
+    font-weight: 600;
+  }
+  .option-btn.wrong {
+    background-color: #fee2e2;
+    border-color: #ef4444;
+    color: #7f1d1d;
+    font-weight: 600;
+  }
+  .explanation {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background-color: #f0f9ff;
+    border-left: 4px solid #0284c7;
+    font-size: 15px;
+    color: #0c4a6e;
+    display: none;
+  }
+  .explanation.visible {
+    display: block;
+  }
+  .result-card {
+    background: #ffffff;
+    padding: 28px 24px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    margin-top: 28px;
+    text-align: center;
+    display: none;
+  }
+  .result-card.visible {
+    display: block;
+  }
+  .result-banner {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0284c7;
+    margin-bottom: 14px;
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 18px;
+    background-color: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #0284c7, #22c55e);
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+  .result-details {
+    text-align: left;
+    background: #f8fafc;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .grade-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .grade-5 { background-color: #16a34a; }
+  .grade-4 { background-color: #0284c7; }
+  .grade-3 { background-color: #d97706; }
+  .grade-2 { background-color: #dc2626; }
+  .btn-copy {
+    background-color: #16a34a;
+    color: #ffffff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .btn-copy:hover {
+    background-color: #15803d;
+  }
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="card">
-      <div class="badge">Русский язык • 4 класс</div>
-      <h1>Правописание безударных окончаний имён существительных</h1>
-      <div class="subtitle">10 вопросов с мгновенной проверкой правила • Строго одна попытка</div>
-    </div>
 
-    <div class="card">
-      <label class="start-label" for="studentName">Введите фамилию и имя ученика перед началом теста:</label>
-      <div class="start-row">
-        <input type="text" id="studentName" class="name-input" placeholder="Например: Иванов Иван" autocomplete="off">
-        <button type="button" id="startBtn" class="btn-primary">Начать тест</button>
-      </div>
-      <div id="helperText" class="helper-text">Сначала укажите фамилию и имя, затем нажмите «Начать тест».</div>
-      <div id="nameError" class="error-msg">Пожалуйста, введите фамилию и имя ученика, чтобы открыть доступ к вопросам.</div>
-      <div id="lockedNotice" class="locked-notice">Тест уже пройден. Повторное прохождение на этом устройстве заблокировано.</div>
-    </div>
-
-    <div id="questionsContainer"></div>
-
-    <div id="resultCard" class="card result-card">
-      <div class="result-title">📋 Итоговый результат теста</div>
-      <div class="score-banner">
-        <div class="score-banner-label">Ваш результат</div>
-        <div class="score-banner-main" id="resBannerMain">0 из 10 (0%)</div>
-        <div class="score-banner-sub" id="resBannerSub">Правильных ответов: 0 из 10 вопросов</div>
-        <div class="progress-wrap">
-          <div class="progress-fill" id="resProgressFill"></div>
-        </div>
-      </div>
-      <div class="result-grid">
-        <div class="result-item">
-          <div class="result-label">Ученик:</div>
-          <div class="result-value" id="resName">—</div>
-        </div>
-        <div class="result-item">
-          <div class="result-label">Количество правильных ответов:</div>
-          <div class="result-value" id="resScore">—</div>
-        </div>
-        <div class="result-item">
-          <div class="result-label">Процентное соотношение:</div>
-          <div class="result-value" id="resPercent">—</div>
-        </div>
-        <div class="result-item">
-          <div class="result-label">Рекомендуемая оценка:</div>
-          <div class="result-value" id="resGrade">—</div>
-        </div>
-        <div class="result-item" style="grid-column: 1 / -1;">
-          <div class="result-label">Дата и время выполнения:</div>
-          <div class="result-value" id="resDate">—</div>
-        </div>
-      </div>
-      <button type="button" id="copyBtn" class="btn-primary">📋 Скопировать результат для отправки</button>
-      <div id="copyStatus" class="copy-status">✅ Результат скопирован! Вставьте его в сообщение учителю.</div>
-    </div>
+<div class="container">
+  <div class="header-card">
+    <div class="subject-badge">Окружающий мир • 4 класс</div>
+    <h1>Тест: «Моря»</h1>
   </div>
 
-  <script>
-    (function () {
-      var STORAGE_KEY = "rus_4klass_okonchaniya_strict_v4";
+  <div class="login-card">
+    <input type="text" id="studentName" placeholder="Фамилия и имя ученика" autocomplete="off">
+    <button type="button" class="btn-primary" id="startBtn">Начать тест</button>
+  </div>
 
-      var questions = [
-        {
-          text: "В каком слове на месте пропуска пишется буква Е?",
-          options: [
-            "подойти к сирен_",
-            "жить в деревн_",
-            "идти по площад_",
-            "ветка черёмух_"
-          ],
-          correct: 1,
-          rule: "«Деревня» — существительное 1-го склонения. В предложном падеже (жить в чём? в деревне) пишется окончание -Е (проверочное слово: в земле́)."
-        },
-        {
-          text: "Укажите правильное написание: «Написать в аккуратной тетрад_».",
-          options: [
-            "в тетраде",
-            "в тетради",
-            "в тетрадю",
-            "в тетрады"
-          ],
-          correct: 1,
-          rule: "Слово «тетрадь» относится к 3-му склонению (женский род, нулевое окончание). В предложном падеже (в чём? в тетради) пишется окончание -И (проверочное слово: в степи́)."
-        },
-        {
-          text: "Выберите словосочетание, в котором на месте пропуска пишется окончание -Е:",
-          options: [
-            "гулять по алле_",
-            "рассказать о помощ_",
-            "прыгать от радост_",
-            "заботиться о лошад_"
-          ],
-          correct: 0,
-          rule: "«Аллея» — существительное 1-го склонения. В дательном падеже (гулять по чему? по аллее) пишется окончание -Е (проверочное слово: по земле́)."
-        },
-        {
-          text: "Какое окончание нужно написать в словосочетании «листья геран_»?",
-          options: [
-            "-е (1-е скл., Р. п.)",
-            "-е (2-е скл., П. п.)",
-            "-е (3-е скл., Д. п.)",
-            "-и (3-е скл., Р. п.)"
-          ],
-          correct: 3,
-          rule: "«Герань» — существительное 3-го склонения (женский род, нулевое окончание). Листья (чего?) герани — родительный падеж, окончание -И."
-        },
-        {
-          text: "В каком слове на месте пропуска пишется буква И?",
-          options: [
-            "выступать на площад_",
-            "сидеть на берег_",
-            "мечтать о поездк_",
-            "подъехать к дач_"
-          ],
-          correct: 0,
-          rule: "«Площадь» — существительное 3-го склонения. В предложном падеже (на чём? на площади) пишется окончание -И (проверочное слово: на степи́)."
-        },
-        {
-          text: "Определите склонение и падеж слова в словосочетании «подарок дедушк_»:",
-          options: [
-            "2-е скл., Д. п., окончание -е",
-            "3-е скл., Р. п., окончание -и",
-            "1-е скл., Д. п., окончание -е",
-            "1-е скл., Р. п., окончание -и"
-          ],
-          correct: 2,
-          rule: "«Дедушка» — существительное мужского рода на -А (1-е склонение). Подарок (кому?) дедушке — дательный падеж, пишется окончание -Е."
-        },
-        {
-          text: "Как правильно написать: «Поезд остановился на станц__»?",
-          options: [
-            "на станции",
-            "на станце",
-            "на станцыи",
-            "на станцые"
-          ],
-          correct: 0,
-          rule: "У существительных женского рода на -ИЯ (станция) в родительном, дательном и предложном падежах всегда пишется окончание -И (на станции)."
-        },
-        {
-          text: "Выберите правильную форму слова в предложении: «Туристы не сбились с верного пут_».",
-          options: [
-            "путе",
-            "путя",
-            "путю",
-            "пути"
-          ],
-          correct: 3,
-          rule: "Слово «путь» — разносклоняемое существительное. В родительном, дательном и предложном падежах оно имеет окончание -И (с чего? с пути)."
-        },
-        {
-          text: "В каком варианте во всех словах пропущена буква Е?",
-          options: [
-            "на тропинк_, без соль_",
-            "в озер_, на ветк_",
-            "в тетрад_, о машин_",
-            "к бабушк_, от лень_"
-          ],
-          correct: 1,
-          rule: "«В озере» (2-е скл., П. п.) и «на ветке» (1-е скл., П. п.) — в обоих словах пишется окончание -Е (проверочные слова: в окне́, на земле́)."
-        },
-        {
-          text: "Какое слово поможет проверить безударное окончание существительного 3-го склонения?",
-          options: [
-            "земля́",
-            "окно́",
-            "степь",
-            "страна́"
-          ],
-          correct: 2,
-          rule: "Слово «степь» (3-е склонение) имеет ударные окончания (степи́, сте́пью), поэтому используется для проверки безударных окончаний 3-го склонения."
+  <div id="questionsContainer"></div>
+
+  <div class="result-card" id="resultCard">
+    <div class="result-banner" id="resultBanner">0 из 20 (0%)</div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="result-details" id="resultDetails"></div>
+    <button type="button" class="btn-copy" id="copyBtn">Скопировать результат для отправки</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  var STORAGE_KEY = "okr_mir_4klass_morya_test_v1";
+
+  var questions = [
+    {
+      q: "1. Что такое море?",
+      options: [
+        "А) Большой участок суши, окружённый водой",
+        "Б) Часть океана, отделённая от него сушей, островами или подводными возвышениями",
+        "В) Поток воды, текущий в русле"
+      ],
+      correct: 1,
+      explanation: "Море — это часть Мирового океана, которая отделена от него участками суши, островами или подводными возвышениями дна."
+    },
+    {
+      q: "2. Сколько морей омывают берега России?",
+      options: [
+        "А) 6",
+        "Б) 10",
+        "В) 12"
+      ],
+      correct: 2,
+      explanation: "Берега нашей страны омывают 12 морей, которые относятся к бассейнам трёх океанов (а Каспийское море-озеро не имеет выхода в океан)."
+    },
+    {
+      q: "3. Моря какого океана НЕ омывают берега России?",
+      options: [
+        "А) Индийского",
+        "Б) Тихого",
+        "В) Атлантического"
+      ],
+      correct: 0,
+      explanation: "Россия омывается морями Северного Ледовитого, Тихого и Атлантического океанов, а Индийский океан находится далеко на юге."
+    },
+    {
+      q: "4. К бассейну какого океана относится половина морей России (6 морей)?",
+      options: [
+        "А) Атлантического",
+        "Б) Северного Ледовитого",
+        "В) Тихого"
+      ],
+      correct: 1,
+      explanation: "На севере Россию омывают сразу 6 морей Северного Ледовитого океана: Баренцево, Белое, Карское, море Лаптевых, Восточно-Сибирское и Чукотское."
+    },
+    {
+      q: "5. Какое из этих морей относится к бассейну Атлантического океана?",
+      options: [
+        "А) Охотское",
+        "Б) Балтийское",
+        "В) Карское"
+      ],
+      correct: 1,
+      explanation: "Балтийское море находится на западе России и соединяется с Атлантическим океаном через систему проливов и Северное море."
+    },
+    {
+      q: "6. Какое море на самом деле является большим озером?",
+      options: [
+        "А) Белое море",
+        "Б) Азовское море",
+        "В) Каспийское море"
+      ],
+      correct: 2,
+      explanation: "Каспийское море не связано с Мировым океаном и со всех сторон окружено сушей, поэтому по природе это самое большое в мире озеро."
+    },
+    {
+      q: "7. Почему вода в морях солёная?",
+      options: [
+        "А) Потому что в ней растворяются соли, принесённые реками и осадками, а при испарении соль остаётся",
+        "Б) Потому что на дне растут солёные водоросли",
+        "В) Потому что морские животные выделяют соль"
+      ],
+      correct: 0,
+      explanation: "Реки вымывают минеральные соли из горных пород и несут их в моря; чистая вода испаряется с поверхности, а соль накапливается."
+    },
+    {
+      q: "8. Какое море России самое маленькое по площади и самое мелкое в мире?",
+      options: [
+        "А) Белое",
+        "Б) Азовское",
+        "В) Японское"
+      ],
+      correct: 1,
+      explanation: "Азовское море — самое мелкое в мире: его максимальная глубина не превышает 13–14 метров, а площадь очень невелика."
+    },
+    {
+      q: "9. Какое море — самое большое и глубокое в России?",
+      options: [
+        "А) Берингово",
+        "Б) Чёрное",
+        "В) Баренцево"
+      ],
+      correct: 0,
+      explanation: "Берингово море на Дальнем Востоке является самым крупным по площади и самым глубоким среди всех морей, омывающих Россию."
+    },
+    {
+      q: "10. Какое море считается самым пресным в мире?",
+      options: [
+        "А) Балтийское",
+        "Б) Чукотское",
+        "В) Охотское"
+      ],
+      correct: 0,
+      explanation: "В Балтийское море впадает множество полноводных рек, а связь с океаном узкая, поэтому вода в нём слабосолёная."
+    },
+    {
+      q: "11. Моря какого океана значительную часть года покрыты льдом?",
+      options: [
+        "А) Тихого",
+        "Б) Северного Ледовитого",
+        "В) Атлантического"
+      ],
+      correct: 1,
+      explanation: "Моря Северного Ледовитого океана находятся в суровом арктическом климате, поэтому большую часть года скованы льдами."
+    },
+    {
+      q: "12. Какое море из бассейна Северного Ледовитого океана относительно тёплое?",
+      options: [
+        "А) Восточно-Сибирское",
+        "Б) море Лаптевых",
+        "В) Баренцево"
+      ],
+      correct: 2,
+      explanation: "В Баренцево море заходит тёплое Северо-Атлантическое течение, благодаря чему его юго-западная часть не замерзает даже зимой."
+    },
+    {
+      q: "13. Какое море России называют самым холодным?",
+      options: [
+        "А) Восточно-Сибирское",
+        "Б) Чёрное",
+        "В) Японское"
+      ],
+      correct: 0,
+      explanation: "Восточно-Сибирское море расположено в самой суровой части Арктики и почти круглый год покрыто толстыми льдами."
+    },
+    {
+      q: "14. Какие моря омывают Дальний Восток России (бассейн Тихого океана)?",
+      options: [
+        "А) Чёрное, Азовское, Балтийское",
+        "Б) Японское, Охотское, Берингово",
+        "В) Белое, Карское, Чукотское"
+      ],
+      correct: 1,
+      explanation: "На востоке побережье России омывают три моря Тихого океана: Берингово, Охотское и Японское."
+    },
+    {
+      q: "15. Какое из перечисленных морей НЕ входит в число морей Северного Ледовитого океана?",
+      options: [
+        "А) Карское",
+        "Б) Чукотское",
+        "В) Охотское"
+      ],
+      correct: 2,
+      explanation: "Охотское море относится к бассейну Тихого океана, а Карское и Чукотское — к Северному Ледовитому океану."
+    },
+    {
+      q: "16. Какой природный пояс характерен для Черноморского побережья Кавказа (в рамках программы 4 класса)?",
+      options: [
+        "А) Субтропическая зона",
+        "Б) Тундра",
+        "В) Арктическая пустыня"
+      ],
+      correct: 0,
+      explanation: "Кавказские горы защищают побережье Чёрного моря от холодных северных ветров, создавая здесь тёплую субтропическую зону."
+    },
+    {
+      q: "17. Что из перечисленного НЕ относится к обитателям морей?",
+      options: [
+        "А) Медузы и морские звёзды",
+        "Б) Кальмары и киты",
+        "В) Суслики и дрофы"
+      ],
+      correct: 2,
+      explanation: "Суслики и дрофы — это животные суши, которые обитают в степной зоне, а не в морской воде."
+    },
+    {
+      q: "18. Какой урон чаще всего наносит морям деятельность человека?",
+      options: [
+        "А) Очищение воды водорослями",
+        "Б) Загрязнение нефтью и отходами, сокращение численности животных",
+        "В) Увеличение глубины дна"
+      ],
+      correct: 1,
+      explanation: "Разливы нефти, сброс мусора и сточных вод, а также чрезмерный вылов рыбы вредят морским растениям и животным."
+    },
+    {
+      q: "19. Какой из этих списков содержит ТОЛЬКО моря Атлантического океана у берегов России?",
+      options: [
+        "А) Чёрное, Азовское, Балтийское",
+        "Б) Белое, Баренцево, Чёрное",
+        "В) Балтийское, Берингово, Азовское"
+      ],
+      correct: 0,
+      explanation: "К бассейну Атлантического океана у берегов России относятся ровно три моря: Балтийское, Чёрное и Азовское."
+    },
+    {
+      q: "20. Какое море в России традиционно относят к самым тёплым курортным морям страны?",
+      options: [
+        "А) Чёрное",
+        "Б) Карское",
+        "В) море Лаптевых"
+      ],
+      correct: 0,
+      explanation: "Чёрное море находится на юге страны и хорошо прогревается солнцем, поэтому на его берегах расположено много курортов."
+    }
+  ];
+
+  var state = {
+    started: false,
+    finished: false,
+    studentName: "",
+    answers: {},
+    finishedAt: ""
+  };
+
+  var studentInput = document.getElementById("studentName");
+  var startBtn = document.getElementById("startBtn");
+  var questionsContainer = document.getElementById("questionsContainer");
+  var resultCard = document.getElementById("resultCard");
+  var resultBanner = document.getElementById("resultBanner");
+  var progressBar = document.getElementById("progressBar");
+  var resultDetails = document.getElementById("resultDetails");
+  var copyBtn = document.getElementById("copyBtn");
+
+  function loadState() {
+    try {
+      var saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        var parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === "object") {
+          state = parsed;
         }
-      ];
-
-      var state = {
-        started: false,
-        finished: false,
-        studentName: "",
-        answers: {},
-        answeredCount: 0,
-        correctCount: 0,
-        summary: null
-      };
-
-      var nameInput = document.getElementById("studentName");
-      var startBtn = document.getElementById("startBtn");
-      var helperText = document.getElementById("helperText");
-      var nameError = document.getElementById("nameError");
-      var lockedNotice = document.getElementById("lockedNotice");
-      var questionsContainer = document.getElementById("questionsContainer");
-      var resultCard = document.getElementById("resultCard");
-      var copyBtn = document.getElementById("copyBtn");
-      var copyStatus = document.getElementById("copyStatus");
-
-      function saveProgress() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (err) {}
       }
+    } catch (e) {}
+  }
 
-      function renderQuestions() {
-        questionsContainer.innerHTML = "";
-        for (var i = 0; i < questions.length; i++) {
-          var q = questions[i];
-          var card = document.createElement("div");
-          card.className = "card question-card" + (state.started ? "" : " locked");
-          card.id = "q-card-" + i;
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
 
-          var qNum = document.createElement("div");
-          qNum.className = "q-number";
-          qNum.textContent = "ВОПРОС " + (i + 1) + " ИЗ " + questions.length;
+  function renderQuestions() {
+    questionsContainer.innerHTML = "";
+    for (var i = 0; i < questions.length; i++) {
+      var item = questions[i];
+      var card = document.createElement("div");
+      card.className = "question-card" + (!state.started ? " locked" : "");
+      card.id = "q-card-" + i;
 
-          var qText = document.createElement("div");
-          qText.className = "q-text";
-          qText.textContent = q.text;
+      var title = document.createElement("div");
+      title.className = "question-title";
+      title.textContent = item.q;
+      card.appendChild(title);
 
-          var grid = document.createElement("div");
-          grid.className = "options-grid";
+      var optsWrap = document.createElement("div");
+      optsWrap.className = "options-list";
 
-          var savedChoice = state.answers.hasOwnProperty(i) ? state.answers[i] : null;
+      var hasAnswer = state.answers.hasOwnProperty(i);
+      var chosenIdx = hasAnswer ? state.answers[i] : -1;
 
-          for (var j = 0; j < q.options.length; j++) {
-            var btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "option-btn";
-            btn.textContent = q.options[j];
-            btn.disabled = !state.started || savedChoice !== null || state.finished;
-            btn.setAttribute("data-q", i);
-            btn.setAttribute("data-opt", j);
-            btn.addEventListener("click", handleOptionClick);
+      for (var j = 0; j < item.options.length; j++) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = item.options[j];
+        btn.disabled = !state.started || state.finished || hasAnswer;
 
-            if (savedChoice !== null) {
-              if (j === savedChoice && savedChoice === q.correct) {
-                btn.classList.add("correct");
-              } else if (j === savedChoice && savedChoice !== q.correct) {
-                btn.classList.add("wrong");
-              } else if (j === q.correct) {
-                btn.classList.add("correct");
-              }
-            }
-
-            grid.appendChild(btn);
+        if (hasAnswer) {
+          if (j === item.correct) {
+            btn.classList.add("correct");
+          } else if (j === chosenIdx) {
+            btn.classList.add("wrong");
           }
-
-          var exp = document.createElement("div");
-          exp.className = "explanation";
-          exp.id = "q-exp-" + i;
-
-          if (savedChoice !== null) {
-            card.setAttribute("data-answered", "true");
-            if (savedChoice === q.correct) {
-              exp.className = "explanation correct";
-              exp.textContent = "✅ Верно! " + q.rule;
-            } else {
-              exp.className = "explanation wrong";
-              exp.textContent = "❌ Ошибка. " + q.rule;
-            }
-          }
-
-          card.appendChild(qNum);
-          card.appendChild(qText);
-          card.appendChild(grid);
-          card.appendChild(exp);
-          questionsContainer.appendChild(card);
-        }
-      }
-
-      function startTest() {
-        if (state.started || state.finished) return;
-        var val = nameInput.value.trim();
-        if (val.length < 2) {
-          nameError.style.display = "block";
-          nameInput.focus();
-          return;
-        }
-        nameError.style.display = "none";
-        state.started = true;
-        state.studentName = val;
-        saveProgress();
-
-        nameInput.disabled = true;
-        startBtn.disabled = true;
-        startBtn.textContent = "Тест идёт";
-        helperText.textContent = "Ученик: " + val + ". Попытка активирована — выбирайте правильный вариант в каждом вопросе.";
-
-        var cards = document.querySelectorAll(".question-card");
-        for (var i = 0; i < cards.length; i++) {
-          cards[i].classList.remove("locked");
-        }
-        var btns = document.querySelectorAll(".option-btn");
-        for (var j = 0; j < btns.length; j++) {
-          btns[j].disabled = false;
-        }
-      }
-
-      function handleOptionClick(e) {
-        if (!state.started || state.finished) return;
-        var btn = e.currentTarget;
-        var qIndex = parseInt(btn.getAttribute("data-q"), 10);
-        var optIndex = parseInt(btn.getAttribute("data-opt"), 10);
-        var q = questions[qIndex];
-
-        var card = document.getElementById("q-card-" + qIndex);
-        if (card.getAttribute("data-answered") === "true") return;
-        card.setAttribute("data-answered", "true");
-
-        var allBtns = card.querySelectorAll(".option-btn");
-        for (var i = 0; i < allBtns.length; i++) {
-          allBtns[i].disabled = true;
         }
 
-        var exp = document.getElementById("q-exp-" + qIndex);
-        var isCorrect = optIndex === q.correct;
-
-        state.answers[qIndex] = optIndex;
-        state.answeredCount++;
-
-        if (isCorrect) {
-          btn.classList.add("correct");
-          exp.className = "explanation correct";
-          exp.textContent = "✅ Верно! " + q.rule;
-          state.correctCount++;
-        } else {
-          btn.classList.add("wrong");
-          allBtns[q.correct].classList.add("correct");
-          exp.className = "explanation wrong";
-          exp.textContent = "❌ Ошибка. " + q.rule;
-        }
-
-        saveProgress();
-
-        if (state.answeredCount === questions.length) {
-          finishTest();
-        }
-      }
-
-      function getGrade(percent) {
-        if (percent >= 85) return "5 (отлично)";
-        if (percent >= 70) return "4 (хорошо)";
-        if (percent >= 50) return "3 (удовлетворительно)";
-        return "2 (нужно повторить правило)";
-      }
-
-      function formatDate(d) {
-        var dd = String(d.getDate()).padStart(2, "0");
-        var mm = String(d.getMonth() + 1).padStart(2, "0");
-        var yyyy = d.getFullYear();
-        var hh = String(d.getHours()).padStart(2, "0");
-        var min = String(d.getMinutes()).padStart(2, "0");
-        return dd + "." + mm + "." + yyyy + ", " + hh + ":" + min;
-      }
-
-      function showSummary(data) {
-        document.getElementById("resBannerMain").textContent = data.score + " из " + data.total + " (" + data.percent + "%)";
-        document.getElementById("resBannerSub").textContent = "Верно выполнено " + data.score + " из " + data.total + " заданий (" + data.percent + "% правильных ответов)";
-        document.getElementById("resProgressFill").style.width = data.percent + "%";
-
-        document.getElementById("resName").textContent = data.name;
-        document.getElementById("resScore").textContent = data.score + " из " + data.total;
-        document.getElementById("resPercent").textContent = data.percent + "%";
-        document.getElementById("resGrade").textContent = data.grade;
-        document.getElementById("resDate").textContent = data.date;
-        resultCard.classList.add("visible");
-      }
-
-      function finishTest() {
-        state.finished = true;
-        var percent = Math.round((state.correctCount / questions.length) * 100);
-        var resultData = {
-          name: state.studentName,
-          score: state.correctCount,
-          total: questions.length,
-          percent: percent,
-          grade: getGrade(percent),
-          date: formatDate(new Date())
-        };
-        state.summary = resultData;
-        saveProgress();
-
-        startBtn.textContent = "Завершено";
-        helperText.style.display = "none";
-        lockedNotice.style.display = "block";
-        showSummary(resultData);
-        resultCard.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-
-      function copyResult() {
-        var text =
-          "Тест: Правописание безударных окончаний имён существительных (4 класс)\n" +
-          "Ученик: " + document.getElementById("resName").textContent + "\n" +
-          "Результат: " + document.getElementById("resBannerMain").textContent + "\n" +
-          "Правильных ответов: " + document.getElementById("resScore").textContent + "\n" +
-          "Процент выполнения: " + document.getElementById("resPercent").textContent + "\n" +
-          "Рекомендуемая оценка: " + document.getElementById("resGrade").textContent + "\n" +
-          "Дата и время: " + document.getElementById("resDate").textContent;
-
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            copyStatus.style.display = "block";
-          }).catch(function () {
-            fallbackCopy(text);
+        (function(qIndex, optIndex) {
+          btn.addEventListener("click", function() {
+            handleAnswer(qIndex, optIndex);
           });
-        } else {
-          fallbackCopy(text);
-        }
+        })(i, j);
+
+        optsWrap.appendChild(btn);
       }
 
-      function fallbackCopy(text) {
-        var ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand("copy");
-          copyStatus.style.display = "block";
-        } catch (err) {}
-        document.body.removeChild(ta);
-      }
+      card.appendChild(optsWrap);
 
-      startBtn.addEventListener("click", startTest);
-      nameInput.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") {
-          startTest();
-        }
+      var exp = document.createElement("div");
+      exp.className = "explanation" + (hasAnswer ? " visible" : "");
+      exp.id = "q-exp-" + i;
+      exp.textContent = "Пояснение: " + item.explanation;
+      card.appendChild(exp);
+
+      questionsContainer.appendChild(card);
+    }
+  }
+
+  function handleAnswer(qIndex, optIndex) {
+    if (!state.started || state.finished || state.answers.hasOwnProperty(qIndex)) {
+      return;
+    }
+
+    state.answers[qIndex] = optIndex;
+
+    var card = document.getElementById("q-card-" + qIndex);
+    var buttons = card.querySelectorAll(".option-btn");
+    var correctIdx = questions[qIndex].correct;
+
+    for (var j = 0; j < buttons.length; j++) {
+      buttons[j].disabled = true;
+      if (j === correctIdx) {
+        buttons[j].classList.add("correct");
+      } else if (j === optIndex) {
+        buttons[j].classList.add("wrong");
+      }
+    }
+
+    var exp = document.getElementById("q-exp-" + qIndex);
+    exp.classList.add("visible");
+
+    if (Object.keys(state.answers).length === questions.length) {
+      state.finished = true;
+      state.finishedAt = formatDateTime(new Date());
+      saveState();
+      showResults();
+    } else {
+      saveState();
+    }
+  }
+
+  function formatDateTime(date) {
+    var d = String(date.getDate()).padStart(2, "0");
+    var m = String(date.getMonth() + 1).padStart(2, "0");
+    var y = date.getFullYear();
+    var hh = String(date.getHours()).padStart(2, "0");
+    var mm = String(date.getMinutes()).padStart(2, "0");
+    return d + "." + m + "." + y + " в " + hh + ":" + mm;
+  }
+
+  function calculateScore() {
+    var score = 0;
+    for (var i = 0; i < questions.length; i++) {
+      if (state.answers[i] === questions[i].correct) {
+        score++;
+      }
+    }
+    return score;
+  }
+
+  function getGradeInfo(percent) {
+    if (percent >= 85) {
+      return { grade: "5 (Отлично)", cls: "grade-5" };
+    }
+    if (percent >= 70) {
+      return { grade: "4 (Хорошо)", cls: "grade-4" };
+    }
+    if (percent >= 50) {
+      return { grade: "3 (Удовлетворительно)", cls: "grade-3" };
+    }
+    return { grade: "2 (Нужно повторить тему)", cls: "grade-2" };
+  }
+
+  function showResults() {
+    var score = calculateScore();
+    var total = questions.length;
+    var percent = Math.round((score / total) * 100);
+    var gradeInfo = getGradeInfo(percent);
+
+    resultBanner.textContent = score + " из " + total + " (" + percent + "%)";
+    progressBar.style.width = percent + "%";
+
+    resultDetails.innerHTML =
+      "<div><strong>Ученик:</strong> " + escapeHtml(state.studentName) + "</div>" +
+      "<div><strong>Рекомендуемая оценка:</strong> <span class='grade-badge " + gradeInfo.cls + "'>" + gradeInfo.grade + "</span></div>" +
+      "<div><strong>Дата и время завершения:</strong> " + state.finishedAt + "</div>";
+
+    resultCard.classList.add("visible");
+    resultCard.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  startBtn.addEventListener("click", function() {
+    if (state.started) {
+      return;
+    }
+    var name = studentInput.value.trim();
+    if (!name) {
+      studentInput.focus();
+      studentInput.style.borderColor = "#ef4444";
+      return;
+    }
+    studentInput.style.borderColor = "#cbd5e1";
+    state.studentName = name;
+    state.started = true;
+    saveState();
+
+    studentInput.disabled = true;
+    startBtn.disabled = true;
+    renderQuestions();
+  });
+
+  copyBtn.addEventListener("click", function() {
+    var score = calculateScore();
+    var total = questions.length;
+    var percent = Math.round((score / total) * 100);
+    var gradeInfo = getGradeInfo(percent);
+
+    var report =
+      "Окружающий мир, 4 класс — Тест: «Моря» | " +
+      "Ученик: " + state.studentName + " | " +
+      "Результат: " + score + " из " + total + " (" + percent + "%) | " +
+      "Оценка: " + gradeInfo.grade + " | " +
+      "Дата: " + state.finishedAt;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(report).then(function() {
+        copyBtn.textContent = "Результат скопирован!";
+        setTimeout(function() {
+          copyBtn.textContent = "Скопировать результат для отправки";
+        }, 2500);
       });
-      copyBtn.addEventListener("click", copyResult);
+    } else {
+      var temp = document.createElement("textarea");
+      temp.value = report;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      copyBtn.textContent = "Результат скопирован!";
+      setTimeout(function() {
+        copyBtn.textContent = "Скопировать результат для отправки";
+      }, 2500);
+    }
+  });
 
-      try {
-        var saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          var parsed = JSON.parse(saved);
-          if (parsed && parsed.started) {
-            state = parsed;
-            nameInput.value = state.studentName || "";
-            nameInput.disabled = true;
-            startBtn.disabled = true;
+  loadState();
+  if (state.started) {
+    studentInput.value = state.studentName;
+    studentInput.disabled = true;
+    startBtn.disabled = true;
+  }
+  renderQuestions();
+  if (state.finished) {
+    showResults();
+  }
+})();
+</script>
 
-            if (state.finished && state.summary) {
-              startBtn.textContent = "Пройдено";
-              helperText.style.display = "none";
-              lockedNotice.style.display = "block";
-              showSummary(state.summary);
-            } else {
-              startBtn.textContent = "Тест идёт";
-              helperText.textContent = "Ученик: " + state.studentName + ". Продолжите прохождение теста (отвечено " + state.answeredCount + " из " + questions.length + ").";
-            }
-          }
-        }
-      } catch (err) {}
-
-      renderQuestions();
-    })();
-  </script>
 </body>
 </html>
