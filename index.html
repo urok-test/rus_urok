@@ -1,726 +1,654 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Тест: Правописание безударных окончаний имён существительных (4 класс)</title>
-<style>
-  :root {
-    --primary: #2563eb;
-    --primary-dark: #1d4ed8;
-    --bg: #f1f5f9;
-    --card: #ffffff;
-    --text: #1e293b;
-    --muted: #64748b;
-    --border: #cbd5e1;
-    --success-bg: #dcfce7;
-    --success-border: #22c55e;
-    --success-text: #166534;
-    --error-bg: #fee2e2;
-    --error-border: #ef4444;
-    --error-text: #991b1b;
-    --warn-bg: #fef3c7;
-    --warn-border: #f59e0b;
-    --warn-text: #92400e;
-  }
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-    padding: 16px;
-  }
-  .container {
-    max-width: 720px;
-    margin: 0 auto;
-  }
-  .banner-no-js {
-    background-color: var(--warn-bg);
-    border: 2px solid var(--warn-border);
-    color: var(--warn-text);
-    padding: 14px 16px;
-    border-radius: 12px;
-    margin-bottom: 16px;
-    font-size: 15px;
-    font-weight: 500;
-  }
-  .header-card, .student-card, .question-card, .result-card {
-    background: var(--card);
-    border-radius: 16px;
-    padding: 20px;
-    margin-bottom: 16px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-    border: 1px solid #e2e8f0;
-  }
-  .badge {
-    display: inline-block;
-    background: #dbeafe;
-    color: var(--primary-dark);
-    font-size: 13px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
-    margin-bottom: 8px;
-  }
-  h1 {
-    font-size: 22px;
-    line-height: 1.3;
-    margin-bottom: 6px;
-  }
-  .subtitle {
-    color: var(--muted);
-    font-size: 14px;
-  }
-  .student-label {
-    display: block;
-    font-weight: 600;
-    margin-bottom: 8px;
-    font-size: 15px;
-  }
-  .student-row {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .student-input {
-    flex: 1 1 240px;
-    padding: 12px 14px;
-    font-size: 16px;
-    border: 2px solid var(--border);
-    border-radius: 10px;
-    outline: none;
-    transition: border-color 0.2s;
-  }
-  .student-input:focus {
-    border-color: var(--primary);
-  }
-  .student-input:disabled {
-    background: #f8fafc;
-    color: #475569;
-  }
-  .btn {
-    background: var(--primary);
-    color: #ffffff;
-    border: none;
-    border-radius: 10px;
-    padding: 12px 20px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s, opacity 0.2s;
-  }
-  .btn:hover:not(:disabled) {
-    background: var(--primary-dark);
-  }
-  .btn:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-  }
-  .btn-copy {
-    width: 100%;
-    margin-top: 16px;
-    background: #0f766e;
-  }
-  .btn-copy:hover {
-    background: #115e59;
-  }
-  .status-bar {
-    font-size: 14px;
-    color: var(--muted);
-    margin-top: 8px;
-  }
-  .error-msg {
-    color: #dc2626;
-    font-size: 14px;
-    margin-top: 6px;
-    display: none;
-  }
-  .locked-quiz .options-grid {
-    opacity: 0.65;
-  }
-  .q-number {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--primary);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin-bottom: 6px;
-  }
-  .q-text {
-    font-size: 17px;
-    font-weight: 600;
-    margin-bottom: 14px;
-  }
-  .options-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-  @media (min-width: 520px) {
-    .options-grid {
-      grid-template-columns: 1fr 1fr;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тест: Правописание безударных окончаний имён существительных (4 класс)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-  }
-  .option-btn {
-    text-align: left;
-    background: #f8fafc;
-    border: 2px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 12px 14px;
-    font-size: 16px;
-    color: var(--text);
-    cursor: pointer;
-    font-weight: 500;
-    transition: all 0.15s;
-  }
-  .option-btn:hover:not(:disabled) {
-    border-color: var(--primary);
-    background: #eff6ff;
-  }
-  .option-btn:disabled {
-    cursor: default;
-  }
-  .option-btn.correct {
-    background: var(--success-bg);
-    border-color: var(--success-border);
-    color: var(--success-text);
-    font-weight: 700;
-  }
-  .option-btn.wrong {
-    background: var(--error-bg);
-    border-color: var(--error-border);
-    color: var(--error-text);
-    font-weight: 700;
-  }
-  .explanation {
-    margin-top: 12px;
-    padding: 12px 14px;
-    border-radius: 10px;
-    font-size: 14px;
-    display: none;
-  }
-  .explanation.show {
-    display: block;
-  }
-  .explanation.ok {
-    background: var(--success-bg);
-    color: var(--success-text);
-    border-left: 4px solid var(--success-border);
-  }
-  .explanation.bad {
-    background: var(--error-bg);
-    color: var(--error-text);
-    border-left: 4px solid var(--error-border);
-  }
-  .result-card {
-    border: 2px solid var(--primary);
-    display: none;
-  }
-  .result-card.show {
-    display: block;
-  }
-  .result-title {
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 14px;
-    color: var(--primary-dark);
-  }
-  .result-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 15px;
-  }
-  .result-table td {
-    padding: 9px 6px;
-    border-bottom: 1px solid #e2e8f0;
-  }
-  .result-table td:first-child {
-    color: var(--muted);
-    width: 48%;
-  }
-  .result-table td:last-child {
-    font-weight: 700;
-    text-align: right;
-  }
-  .grade-pill {
-    display: inline-block;
-    padding: 2px 12px;
-    border-radius: 8px;
-    background: #dbeafe;
-    color: var(--primary-dark);
-    font-size: 18px;
-  }
-  .copy-feedback {
-    text-align: center;
-    font-size: 14px;
-    color: #0f766e;
-    font-weight: 600;
-    margin-top: 8px;
-    min-height: 20px;
-  }
-  .lock-notice {
-    background: #f1f5f9;
-    border-radius: 8px;
-    padding: 10px 12px;
-    font-size: 13px;
-    color: var(--muted);
-    margin-top: 12px;
-    text-align: center;
-  }
-</style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+      line-height: 1.5;
+      padding: 20px 16px 60px;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+    .badge {
+      display: inline-block;
+      background-color: #dbeafe;
+      color: #1d4ed8;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: #64748b;
+    }
+    .start-label {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #1e293b;
+    }
+    .start-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .name-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 14px;
+      font-size: 15px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    .name-input:focus {
+      border-color: #2563eb;
+    }
+    .name-input:disabled {
+      background-color: #f8fafc;
+      color: #475569;
+    }
+    .btn-primary {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 22px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: #1e40af;
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+    .btn-primary:disabled {
+      background-color: #94a3b8;
+      cursor: not-allowed;
+    }
+    .helper-text {
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 8px;
+    }
+    .error-msg {
+      color: #dc2626;
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 8px;
+      display: none;
+    }
+    .locked-notice {
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-top: 12px;
+      display: none;
+    }
+    .question-card.locked {
+      opacity: 0.65;
+    }
+    .q-number {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #2563eb;
+      margin-bottom: 6px;
+    }
+    .q-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 16px;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 560px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .option-btn {
+      text-align: left;
+      background-color: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 15px;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .option-btn:hover:not(:disabled) {
+      background-color: #eff6ff;
+      border-color: #93c5fd;
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-btn.correct {
+      background-color: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: 600;
+    }
+    .option-btn.wrong {
+      background-color: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+      font-weight: 600;
+    }
+    .explanation {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      display: none;
+    }
+    .explanation.correct {
+      display: block;
+      background-color: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+    }
+    .explanation.wrong {
+      display: block;
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+    .result-card {
+      display: none;
+      border: 2px solid #2563eb;
+      background-color: #ffffff;
+    }
+    .result-card.visible {
+      display: block;
+    }
+    .result-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 16px;
+    }
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 480px) {
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .result-item {
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+    .result-label {
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 2px;
+    }
+    .result-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .copy-status {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #16a34a;
+      display: none;
+    }
+  </style>
 </head>
 <body>
-<div class="container">
+  <div class="container">
+    <div class="card">
+      <div class="badge">Русский язык • 4 класс</div>
+      <h1>Правописание безударных окончаний имён существительных</h1>
+      <div class="subtitle">10 вопросов с мгновенной проверкой правила • Одна попытка</div>
+    </div>
 
-  <!-- Подсказка для встроенного предпросмотра мессенджеров -->
-  <div id="preview-warning" class="banner-no-js">
-    ⚠️ <strong>Внимание!</strong> Если файл открыт во встроенном предпросмотре мессенджера и кнопки не нажимаются, нажмите меню (три точки / «Поделиться») и выберите <strong>«Открыть в браузере»</strong> (Chrome, Safari, Яндекс и др.).
+    <div class="card">
+      <label class="start-label" for="studentName">Введите фамилию и имя ученика перед началом теста:</label>
+      <div class="start-row">
+        <input type="text" id="studentName" class="name-input" placeholder="Например: Иванов Иван" autocomplete="off">
+        <button type="button" id="startBtn" class="btn-primary">Начать тест</button>
+      </div>
+      <div id="helperText" class="helper-text">Сначала укажите фамилию и имя, затем нажмите «Начать тест».</div>
+      <div id="nameError" class="error-msg">Пожалуйста, введите фамилию и имя ученика, чтобы открыть доступ к вопросам.</div>
+      <div id="lockedNotice" class="locked-notice">Тест уже пройден. Повторное прохождение на этом устройстве недоступно.</div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <div id="resultCard" class="card result-card">
+      <div class="result-title">📋 Итоговая карточка результата</div>
+      <div class="result-grid">
+        <div class="result-item">
+          <div class="result-label">Ученик:</div>
+          <div class="result-value" id="resName">—</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Правильных ответов:</div>
+          <div class="result-value" id="resScore">—</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Процент выполнения:</div>
+          <div class="result-value" id="resPercent">—</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Рекомендуемая оценка:</div>
+          <div class="result-value" id="resGrade">—</div>
+        </div>
+        <div class="result-item" style="grid-column: 1 / -1;">
+          <div class="result-label">Дата и время:</div>
+          <div class="result-value" id="resDate">—</div>
+        </div>
+      </div>
+      <button type="button" id="copyBtn" class="btn-primary">📋 Скопировать результат для отправки</button>
+      <div id="copyStatus" class="copy-status">✅ Результат скопирован! Вставьте его в сообщение учителю.</div>
+    </div>
   </div>
 
-  <!-- Шапка теста -->
-  <div class="header-card">
-    <span class="badge">Русский язык • 4 класс</span>
-    <h1>Правописание безударных окончаний имён существительных</h1>
-    <p class="subtitle">10 вопросов с мгновенной проверкой правила • Одна попытка</p>
-  </div>
+  <script>
+    (function () {
+      var STORAGE_KEY = "rus_4klass_okonchaniya_result_v1";
 
-  <!-- Карточка ввода ФИО ученика -->
-  <div class="student-card" id="student-section">
-    <label class="student-label" for="student-name">Введите фамилию и имя ученика перед началом теста:</label>
-    <div class="student-row">
-      <input type="text" id="student-name" class="student-input" placeholder="Например: Иванов Максим" autocomplete="name">
-      <button type="button" id="start-btn" class="btn">Начать тест</button>
-    </div>
-    <div id="name-error" class="error-msg">Пожалуйста, введите фамилию и имя ученика, чтобы открыть доступ к вопросам.</div>
-    <div id="progress-info" class="status-bar">Сначала укажите фамилию и имя, затем нажмите «Начать тест».</div>
-  </div>
+      var questions = [
+        {
+          text: "В каком слове на месте пропуска пишется буква Е?",
+          options: [
+            "подойти к сирен_",
+            "жить в деревн_",
+            "идти по площад_",
+            "ветка черёмух_"
+          ],
+          correct: 1,
+          rule: "«Деревня» — существительное 1-го склонения. В предложном падеже (жить в чём? в деревне) пишется окончание -Е (проверочное слово: в земле́)."
+        },
+        {
+          text: "Укажите правильное написание: «Написать в аккуратной тетрад_».",
+          options: [
+            "в тетраде",
+            "в тетради",
+            "в тетрадю",
+            "в тетрады"
+          ],
+          correct: 1,
+          rule: "Слово «тетрадь» относится к 3-му склонению (женский род, нулевое окончание). В предложном падеже (в чём? в тетради) пишется окончание -И (проверочное слово: в степи́)."
+        },
+        {
+          text: "Выберите словосочетание, в котором на месте пропуска пишется окончание -Е:",
+          options: [
+            "гулять по алле_",
+            "рассказать о помощ_",
+            "прыгать от радост_",
+            "заботиться о лошад_"
+          ],
+          correct: 0,
+          rule: "«Аллея» — существительное 1-го склонения. В дательном падеже (гулять по чему? по аллее) пишется окончание -Е (проверочное слово: по земле́)."
+        },
+        {
+          text: "Какое окончание нужно написать в словосочетании «листья геран_»?",
+          options: [
+            "-е (1-е скл., Р. п.)",
+            "-е (2-е скл., П. п.)",
+            "-е (3-е скл., Д. п.)",
+            "-и (3-е скл., Р. п.)"
+          ],
+          correct: 3,
+          rule: "«Герань» — существительное 3-го склонения (женский род, нулевое окончание). Листья (чего?) герани — родительный падеж, окончание -И."
+        },
+        {
+          text: "В каком слове на месте пропуска пишется буква И?",
+          options: [
+            "выступать на площад_",
+            "сидеть на берег_",
+            "мечтать о поездк_",
+            "подъехать к дач_"
+          ],
+          correct: 0,
+          rule: "«Площадь» — существительное 3-го склонения. В предложном падеже (на чём? на площади) пишется окончание -И (проверочное слово: на степи́)."
+        },
+        {
+          text: "Определите склонение и падеж слова в словосочетании «подарок дедушк_»:",
+          options: [
+            "2-е скл., Д. п., окончание -е",
+            "3-е скл., Р. п., окончание -и",
+            "1-е скл., Д. п., окончание -е",
+            "1-е скл., Р. п., окончание -и"
+          ],
+          correct: 2,
+          rule: "«Дедушка» — существительное мужского рода на -А (1-е склонение). Подарок (кому?) дедушке — дательный падеж, пишется окончание -Е."
+        },
+        {
+          text: "Как правильно написать: «Поезд остановился на станц__»?",
+          options: [
+            "на станции",
+            "на станце",
+            "на станцыи",
+            "на станцые"
+          ],
+          correct: 0,
+          rule: "У существительных женского рода на -ИЯ (станция) в родительном, дательном и предложном падежах всегда пишется окончание -И (на станции)."
+        },
+        {
+          text: "Выберите правильную форму слова в предложении: «Туристы не сбились с верного пут_».",
+          options: [
+            "путе",
+            "путя",
+            "путю",
+            "пути"
+          ],
+          correct: 3,
+          rule: "Слово «путь» — разносклоняемое существительное. В родительном, дательном и предложном падежах оно имеет окончание -И (с чего? с пути)."
+        },
+        {
+          text: "В каком варианте во всех словах пропущена буква Е?",
+          options: [
+            "на тропинк_, без соль_",
+            "в озер_, на ветк_",
+            "в тетрад_, о машин_",
+            "к бабушк_, от лень_"
+          ],
+          correct: 1,
+          rule: "«В озере» (2-е скл., П. п.) и «на ветке» (1-е скл., П. п.) — в обоих словах пишется окончание -Е (проверочные слова: в окне́, на земле́)."
+        },
+        {
+          text: "Какое слово поможет проверить безударное окончание существительного 3-го склонения?",
+          options: [
+            "земля́",
+            "окно́",
+            "степь",
+            "страна́"
+          ],
+          correct: 2,
+          rule: "Слово «степь» (3-е склонение) имеет ударные окончания (степи́, сте́пью), поэтому используется для проверки безударных окончаний 3-го склонения."
+        }
+      ];
 
-  <!-- Итоговая карточка для учителя -->
-  <div class="result-card" id="result-card">
-    <div class="result-title">📋 Итоговая карточка результата</div>
-    <table class="result-table">
-      <tr>
-        <td>Ученик:</td>
-        <td id="res-name">—</td>
-      </tr>
-      <tr>
-        <td>Правильных ответов:</td>
-        <td id="res-score">—</td>
-      </tr>
-      <tr>
-        <td>Процент выполнения:</td>
-        <td id="res-percent">—</td>
-      </tr>
-      <tr>
-        <td>Рекомендуемая оценка:</td>
-        <td><span id="res-grade" class="grade-pill">—</span></td>
-      </tr>
-      <tr>
-        <td>Дата и время:</td>
-        <td id="res-date">—</td>
-      </tr>
-    </table>
-    <button type="button" id="copy-btn" class="btn btn-copy">📋 Скопировать результат для отправки</button>
-    <div id="copy-status" class="copy-feedback"></div>
-    <div class="lock-notice">Тест уже пройден. Повторное прохождение на этом устройстве недоступно.</div>
-  </div>
+      var state = {
+        started: false,
+        finished: false,
+        studentName: "",
+        answeredCount: 0,
+        correctCount: 0
+      };
 
-  <!-- Вопросы, вшитые в HTML-разметку -->
-  <div id="quiz-container" class="locked-quiz">
+      var nameInput = document.getElementById("studentName");
+      var startBtn = document.getElementById("startBtn");
+      var helperText = document.getElementById("helperText");
+      var nameError = document.getElementById("nameError");
+      var lockedNotice = document.getElementById("lockedNotice");
+      var questionsContainer = document.getElementById("questionsContainer");
+      var resultCard = document.getElementById("resultCard");
+      var copyBtn = document.getElementById("copyBtn");
+      var copyStatus = document.getElementById("copyStatus");
 
-    <div class="question-card" data-q="0" data-correct="1" data-rule="Существительное «деревня» — 1-е склонение. В предложном падеже (жить в чём? в деревне) пишется окончание -е (проверочное слово: в воде́).">
-      <div class="q-number">Вопрос 1 из 10</div>
-      <div class="q-text">В каком слове на месте пропуска пишется буква Е?</div>
-      <div class="options-grid">
-        <button type="button" class="option-btn" data-idx="0">подойти к сирен_</button>
-        <button type="button" class="option-btn" data-idx="1">жить в деревн_</button>
-        <button type="button" class="option-btn" data-idx="2">идти по площад_</button>
-        <button type="button" class="option-btn" data-idx="3">ветка черёмух_</button>
-      </div>
-      <div class="explanation"></div>
-    </div>
+      function renderQuestions() {
+        questionsContainer.innerHTML = "";
+        for (var i = 0; i < questions.length; i++) {
+          var q = questions[i];
+          var card = document.createElement("div");
+          card.className = "card question-card" + (state.started ? "" : " locked");
+          card.id = "q-card-" + i;
 
-    <div class="question-card" data-q="1" data-correct="2" data-rule="Существительное «тетрадь» — 3-е склонение (женский род с мягким знаком на конце). В дательном падеже (написать в чём? в тетради) всегда пишется окончание -и (проверочное слово: в степи́).">
-      <div class="q-number">Вопрос 2 из 10</div>
-      <div class="q-text">Укажите правильное написание: «Написать в аккуратной тетрад_».</div>
-      <div class="options-grid">
-        <button type="button" class="option-btn" data-idx="0">в тетраде</button>
-        <button type="button" class="option-btn" data-idx="1">в тетради</button>
-        <button type="button" class="option-btn" data-idx="2">в тетради (3-е скл., П. п.)</button>
-        <button type="button" class="option-btn" data-idx="3">в тетрадю</button>
-      </div>
-      <div class="explanation"></div>
-    </div>
+          var qNum = document.createElement("div");
+          qNum.className = "q-number";
+          qNum.textContent = "ВОПРОС " + (i + 1) + " ИЗ " + questions.length;
 
-    <div class="question-card" data-q="2" data-correct="0" data-rule="Существительное «аллея» — 1-е склонение. В предложном падеже (гулять по чему? — Д. п. по аллее) пишется окончание -е (проверочное слово: по воде́). В остальных словах — 3-е склонение и окончание -и.">
-      <div class="q-number">Вопрос 3 из 10</div>
-      <div class="q-text">Выберите словосочетание, в котором на месте пропуска пишется окончание -Е:</div>
-      <div class="options-grid">
-        <button type="button" class="option-btn" data-idx="0">гулять по алле_</button>
-        <button type="button" class="option-btn" data-idx="1">рассказать о помощ_</button>
-        <button type="button" class="option-btn" data-idx="2">прыгать от радост_</button>
-        <button type="button" class="option-btn" data-idx="3">заботиться о лошад_</button>
-      </div>
-      <div class="explanation"></div>
-    </div>
+          var qText = document.createElement("div");
+          qText.className = "q-text";
+          qText.textContent = q.text;
 
-    <div class="question-card" data-q="3" data-correct="3" data-rule="Существительное «герань» — 3-е склонение. В родительном падеже (нет чего? герани) пишется окончание -и (проверочное слово: нет степи́).">
-      <div class="q-number">Вопрос 4 из 10</div>
-      <div class="q-text">Какое окончание нужно написать в словосочетании «листья геран_»?</div>
-      <div class="options-grid">
-        <button type="button" class="option-btn" data-idx="0">-е (1-е скл., Р. п.)</button>
-        <button type="button" class="option-btn" data-idx="1">-е (2-е скл., П. п.)</button>
-        <button type="button" class="option-btn" data-idx="2">-е (3-е скл., Д. п.)</button>
-        <button type="button" class="option-btn" data-idx="3">-и (3-е скл., Р. п.)</button>
-      </div>
-      <div class="explanation"></div>
-    </div>
+          var grid = document.createElement("div");
+          grid.className = "options-grid";
 
-    <div class="question-card" data-q="4" data-correct="1" data-rule="Существительное «площадь» — 3-е склонение (она моя, с Ь на конце). В предложном падеже (на чём? на площади) пишется окончание -и. В словах 1-го и 2-го склонения в П. п. пишется -е.">
-      <div class="q-number">Вопрос 5 из 10</div>
-      <div class="q-text">В каком слове на месте пропуска пишется буква И?</div>
-      <div class="options-grid">
-        <button type="button" class="option-btn" data-idx="0">на вершине ел_ — ошибка, верно: на вершин_ ели (1 скл.)</button>
-        <button type="button" class="option-btn" data-idx="1">выступать на площад_</button>
-        <button type="button" class="option-btn" data-idx="2">сидеть на берег_</button>
-        <button type="button" class="option-btn" data-idx="3">мечтать о поездк_</button>
-      </div>
-      <div class="explanation"></div>
-    </div>
+          for (var j = 0; j < q.options.length; j++) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-btn";
+            btn.textContent = q.options[j];
+            btn.disabled = !state.started;
+            btn.setAttribute("data-q", i);
+            btn.setAttribute("data-opt", j);
+            btn.addEventListener("click", handleOptionClick);
+            grid.appendChild(btn);
+          }
 
-    <div class="question-card" data-q="5" data-correct="2" data-rule="Существительное «дедушка» — мужской род с окончанием -а, это 1-е склонение! В дательном падеже (подойти к кому? к дедушке) пишется окончание -е (проверочное слово: к воде́).">
-      <div class="q-number">Вопрос 6 из 10</div>
-      <div class="q-text">Определите склонение и падеж слова в словосочетании «подарок дедушк_»:</div>
-      <div class="options-grid">
-        <button type="button" class="option-btn" data-idx="0">2-е скл., Д. п., окончание -е</button>
-        <button type="button" class="option-btn" data-idx="1">3-е скл., Р. п., окончание -и</button>
-        <button type="button" class="option-btn" data-idx="2">1-е скл., Д. п., окончание -е</button>
-        <button type="button" class="option-btn" data-idx="3">1-е скл., Р. п., окончание -и</button>
-      </div>
-      <div class="explanation"></div>
-    </div>
+          var exp = document.createElement("div");
+          exp.className = "explanation";
+          exp.id = "q-exp-" + i;
 
-    <div class="question-card" data-q="6" data-correct="0" data-rule="Существительные на -ИЯ (станция, экскурсия, армия) в родительном, дательном и предложном падежах имеют окончание -и: на станции (П. п.).">
-      <div class="q-number">Вопрос 7 из 10</div>
-      <div class="q-text">Как правильно написать: «Поезд остановился на станц__»?</div>
-      <div class="options-grid">
-        <button type="button" class="option-btn" data-idx="0">на станции</button>
-        <button type="button" class="option-btn" data-idx="1">на станце</button>
-        <button type="button" class="option-btn" data-idx="2">на станцыи</button>
-        <button type="button" class="option-btn" data-idx="3">на станцые</button>
-      </div>
-      <div class="explanation"></div>
-    </div>
-
-    <div class="question-card" data-q="7" data-correct="3" data-rule="Существительное «путь» — разносклоняемое! В родительном, дательном и предложном падежах у него пишется окончание -и: сбиться с пути (Р. п.).">
-      <div class="q-number">Вопрос 8 из 10</div>
-      <div class="q-text">Выберите правильную форму слова в предложении: «Туристы не сбились с верного пут_».</div>
-      <div class="options-grid">
-        <button type="button" class="option-btn" data-idx="0">путе</button>
-        <button type="button" class="option-btn" data-idx="1">путя</button>
-        <button type="button" class="option-btn" data-idx="2">путю</button>
-        <button type="button" class="option-btn" data-idx="3">пути</button>
-      </div>
-      <div class="explanation"></div>
-    </div>
-
-    <div class="question-card" data-q="8" data-correct="1" data-rule="Существительное «озеро» — средний род, 2-е склонение. В предложном падеже (плавать в чём? в озере) пишется окончание -е (проверочное слово: в окне́).">
-      <div class="q-number">Вопрос 9 из 10</div>
-      <div class="q-text">В каком варианте во всех словах пропущена буква Е?</div>
-      <div class="options-grid">
-        <button type="button" class="option-btn" data-idx="0">на тропинк_, без соль_</button>
-        <button type="button" class="option-btn" data-idx="1">в озер_, на ветк_</button>
-        <button type="button" class="option-btn" data-idx="2">в тетрад_, о машин_</button>
-        <button type="button" class="option-btn" data-idx="3">к бабушк_, от лень_</button>
-      </div>
-      <div class="explanation"></div>
-    </div>
-
-    <div class="question-card" data-q="9" data-correct="2" data-rule="Проверочными словами с ударными окончаниями для безударных падежных окончаний служат слова того же склонения в том же падеже (например: 1-е скл. — вода́, земля́; 2-е скл. — конь, окно́; 3-е скл. — степь, рожь).">
-      <div class="q-number">Вопрос 10 из 10</div>
-      <div class="q-text">Какое слово поможет проверить безударное окончание существительного 3-го склонения?</div>
-      <div class="options-grid">
-        <button type="button" class="option-btn" data-idx="0">земля́</button>
-        <button type="button" class="option-btn" data-idx="1">окно́</button>
-        <button type="button" class="option-btn" data-idx="2">степь</button>
-        <button type="button" class="option-btn" data-idx="3">страна́</button>
-      </div>
-      <div class="explanation"></div>
-    </div>
-
-  </div>
-</div>
-
-<script>
-(function() {
-  // 1. Скрываем предупреждение о предпросмотре, так как JS работает
-  var warningBanner = document.getElementById('preview-warning');
-  if (warningBanner) {
-    warningBanner.style.display = 'none';
-  }
-
-  var STORAGE_KEY = 'rus4_noun_endings_test_v1_result';
-  var TOTAL_QUESTIONS = 10;
-
-  var nameInput = document.getElementById('student-name');
-  var startBtn = document.getElementById('start-btn');
-  var nameError = document.getElementById('name-error');
-  var progressInfo = document.getElementById('progress-info');
-  var quizContainer = document.getElementById('quiz-container');
-  var resultCard = document.getElementById('result-card');
-  var copyBtn = document.getElementById('copy-btn');
-  var copyStatus = document.getElementById('copy-status');
-
-  var questionCards = Array.prototype.slice.call(document.querySelectorAll('.question-card'));
-
-  var state = {
-    started: false,
-    completed: false,
-    studentName: '',
-    answers: {}, // { qIndex: selectedIdx }
-    score: 0,
-    percent: 0,
-    grade: '',
-    finishedAt: ''
-  };
-
-  function calculateGrade(percent) {
-    if (percent >= 90) return '5';
-    if (percent >= 75) return '4';
-    if (percent >= 50) return '3';
-    return '2';
-  }
-
-  function formatDateTime(dateObj) {
-    var pad = function(n) { return n < 10 ? '0' + n : '' + n; };
-    return pad(dateObj.getDate()) + '.' +
-           pad(dateObj.getMonth() + 1) + '.' +
-           dateObj.getFullYear() + ' в ' +
-           pad(dateObj.getHours()) + ':' +
-           pad(dateObj.getMinutes());
-  }
-
-  function renderResultCard(data) {
-    document.getElementById('res-name').textContent = data.studentName;
-    document.getElementById('res-score').textContent = data.score + ' из ' + TOTAL_QUESTIONS;
-    document.getElementById('res-percent').textContent = data.percent + '%';
-    document.getElementById('res-grade').textContent = data.grade;
-    document.getElementById('res-date').textContent = data.finishedAt;
-    resultCard.classList.add('show');
-  }
-
-  function applyAnswerVisuals(card, selectedIdx, isInitialRestore) {
-    var correctIdx = parseInt(card.getAttribute('data-correct'), 10);
-    var ruleText = card.getAttribute('data-rule');
-    var buttons = card.querySelectorAll('.option-btn');
-    var expBox = card.querySelector('.explanation');
-
-    buttons.forEach(function(btn) {
-      var idx = parseInt(btn.getAttribute('data-idx'), 10);
-      btn.disabled = true;
-      if (idx === correctIdx) {
-        btn.classList.add('correct');
-      } else if (idx === selectedIdx && selectedIdx !== correctIdx) {
-        btn.classList.add('wrong');
+          card.appendChild(qNum);
+          card.appendChild(qText);
+          card.appendChild(grid);
+          card.appendChild(exp);
+          questionsContainer.appendChild(card);
+        }
       }
-    });
 
-    if (selectedIdx === correctIdx) {
-      expBox.className = 'explanation show ok';
-      expBox.innerHTML = '✅ <strong>Верно!</strong> ' + ruleText;
-    } else {
-      expBox.className = 'explanation show bad';
-      expBox.innerHTML = '❌ <strong>Неверно.</strong> ' + ruleText;
-    }
-  }
+      function startTest() {
+        if (state.finished) return;
+        var val = nameInput.value.trim();
+        if (val.length < 2) {
+          nameError.style.display = "block";
+          nameInput.focus();
+          return;
+        }
+        nameError.style.display = "none";
+        state.started = true;
+        state.studentName = val;
 
-  function lockQuestionsBeforeStart() {
-    questionCards.forEach(function(card) {
-      var buttons = card.querySelectorAll('.option-btn');
-      buttons.forEach(function(btn) {
-        btn.disabled = true;
-      });
-    });
-  }
-
-  function unlockUnansweredQuestions() {
-    quizContainer.classList.remove('locked-quiz');
-    questionCards.forEach(function(card) {
-      var qIdx = card.getAttribute('data-q');
-      if (state.answers[qIdx] === undefined) {
-        var buttons = card.querySelectorAll('.option-btn');
-        buttons.forEach(function(btn) {
-          btn.disabled = false;
-        });
-      }
-    });
-  }
-
-  function updateProgressText() {
-    var answeredCount = Object.keys(state.answers).length;
-    progressInfo.textContent = 'Ученик: ' + state.studentName + ' • Выполнено заданий: ' + answeredCount + ' из ' + TOTAL_QUESTIONS;
-  }
-
-  function finishTest() {
-    var correctCount = 0;
-    questionCards.forEach(function(card) {
-      var qIdx = card.getAttribute('data-q');
-      var correctIdx = parseInt(card.getAttribute('data-correct'), 10);
-      if (state.answers[qIdx] === correctIdx) {
-        correctCount++;
-      }
-    });
-
-    var percent = Math.round((correctCount / TOTAL_QUESTIONS) * 100);
-    var grade = calculateGrade(percent);
-    var finishedAt = formatDateTime(new Date());
-
-    state.completed = true;
-    state.score = correctCount;
-    state.percent = percent;
-    state.grade = grade;
-    state.finishedAt = finishedAt;
-
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) {
-      // Игнорируем ошибку, если localStorage ограничен в приватном режиме
-    }
-
-    renderResultCard(state);
-    resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  // Проверка сохранённого результата при загрузке страницы
-  var savedRaw = null;
-  try {
-    savedRaw = localStorage.getItem(STORAGE_KEY);
-  } catch (e) {}
-
-  if (savedRaw) {
-    try {
-      var savedData = JSON.parse(savedRaw);
-      if (savedData && savedData.completed) {
-        state = savedData;
-        nameInput.value = state.studentName;
         nameInput.disabled = true;
         startBtn.disabled = true;
-        startBtn.textContent = 'Тест завершён';
-        quizContainer.classList.remove('locked-quiz');
+        startBtn.textContent = "Тест идёт";
+        helperText.textContent = "Ученик: " + val + ". Выбирайте правильный вариант в каждом вопросе.";
 
-        questionCards.forEach(function(card) {
-          var qIdx = card.getAttribute('data-q');
-          if (state.answers[qIdx] !== undefined) {
-            applyAnswerVisuals(card, state.answers[qIdx], true);
-          } else {
-            card.querySelectorAll('.option-btn').forEach(function(b) { b.disabled = true; });
-          }
-        });
-
-        updateProgressText();
-        renderResultCard(state);
+        var cards = document.querySelectorAll(".question-card");
+        for (var i = 0; i < cards.length; i++) {
+          cards[i].classList.remove("locked");
+        }
+        var btns = document.querySelectorAll(".option-btn");
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].disabled = false;
+        }
       }
-    } catch (e) {
-      lockQuestionsBeforeStart();
-    }
-  } else {
-    lockQuestionsBeforeStart();
-  }
 
-  // Запуск теста после ввода ФИО
-  startBtn.addEventListener('click', function() {
-    if (state.completed || state.started) return;
-    var val = nameInput.value.trim();
-    if (val.length < 2) {
-      nameError.style.display = 'block';
-      nameInput.focus();
-      return;
-    }
-    nameError.style.display = 'none';
-    state.started = true;
-    state.studentName = val;
-    nameInput.disabled = true;
-    startBtn.disabled = true;
-    startBtn.textContent = 'Тест идёт';
-    unlockUnansweredQuestions();
-    updateProgressText();
-  });
+      function handleOptionClick(e) {
+        if (!state.started || state.finished) return;
+        var btn = e.currentTarget;
+        var qIndex = parseInt(btn.getAttribute("data-q"), 10);
+        var optIndex = parseInt(btn.getAttribute("data-opt"), 10);
+        var q = questions[qIndex];
 
-  nameInput.addEventListener('keydown', function(e) {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      startBtn.click();
-    }
-  });
+        var card = document.getElementById("q-card-" + qIndex);
+        if (card.getAttribute("data-answered") === "true") return;
+        card.setAttribute("data-answered", "true");
 
-  // Обработка выбора варианта ответа
-  questionCards.forEach(function(card) {
-    var qIdx = card.getAttribute('data-q');
-    var buttons = card.querySelectorAll('.option-btn');
+        var allBtns = card.querySelectorAll(".option-btn");
+        for (var i = 0; i < allBtns.length; i++) {
+          allBtns[i].disabled = true;
+        }
 
-    buttons.forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        if (!state.started || state.completed) return;
-        if (state.answers[qIdx] !== undefined) return; // Блокировка повторного нажатия
+        var exp = document.getElementById("q-exp-" + qIndex);
+        var isCorrect = optIndex === q.correct;
 
-        var selectedIdx = parseInt(btn.getAttribute('data-idx'), 10);
-        state.answers[qIdx] = selectedIdx;
+        if (isCorrect) {
+          btn.classList.add("correct");
+          exp.className = "explanation correct";
+          exp.textContent = "✅ Верно! " + q.rule;
+          state.correctCount++;
+        } else {
+          btn.classList.add("wrong");
+          allBtns[q.correct].classList.add("correct");
+          exp.className = "explanation wrong";
+          exp.textContent = "❌ Ошибка. " + q.rule;
+        }
 
-        applyAnswerVisuals(card, selectedIdx, false);
-        updateProgressText();
-
-        if (Object.keys(state.answers).length === TOTAL_QUESTIONS) {
+        state.answeredCount++;
+        if (state.answeredCount === questions.length) {
           finishTest();
         }
+      }
+
+      function getGrade(percent) {
+        if (percent >= 85) return "5 (отлично)";
+        if (percent >= 70) return "4 (хорошо)";
+        if (percent >= 50) return "3 (удовлетворительно)";
+        return "2 (нужно повторить правило)";
+      }
+
+      function formatDate(d) {
+        var dd = String(d.getDate()).padStart(2, "0");
+        var mm = String(d.getMonth() + 1).padStart(2, "0");
+        var yyyy = d.getFullYear();
+        var hh = String(d.getHours()).padStart(2, "0");
+        var min = String(d.getMinutes()).padStart(2, "0");
+        return dd + "." + mm + "." + yyyy + ", " + hh + ":" + min;
+      }
+
+      function showSummary(data) {
+        document.getElementById("resName").textContent = data.name;
+        document.getElementById("resScore").textContent = data.score + " из " + data.total;
+        document.getElementById("resPercent").textContent = data.percent + "%";
+        document.getElementById("resGrade").textContent = data.grade;
+        document.getElementById("resDate").textContent = data.date;
+        resultCard.classList.add("visible");
+      }
+
+      function finishTest() {
+        state.finished = true;
+        var percent = Math.round((state.correctCount / questions.length) * 100);
+        var resultData = {
+          name: state.studentName,
+          score: state.correctCount,
+          total: questions.length,
+          percent: percent,
+          grade: getGrade(percent),
+          date: formatDate(new Date())
+        };
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(resultData));
+        } catch (err) {}
+
+        startBtn.textContent = "Завершено";
+        showSummary(resultData);
+        resultCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      function copyResult() {
+        var text =
+          "Тест: Правописание безударных окончаний имён существительных (4 класс)\n" +
+          "Ученик: " + document.getElementById("resName").textContent + "\n" +
+          "Правильных ответов: " + document.getElementById("resScore").textContent + "\n" +
+          "Процент выполнения: " + document.getElementById("resPercent").textContent + "\n" +
+          "Рекомендуемая оценка: " + document.getElementById("resGrade").textContent + "\n" +
+          "Дата и время: " + document.getElementById("resDate").textContent;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            copyStatus.style.display = "block";
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          copyStatus.style.display = "block";
+        } catch (err) {}
+        document.body.removeChild(ta);
+      }
+
+      startBtn.addEventListener("click", startTest);
+      nameInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          startTest();
+        }
       });
-    });
-  });
+      copyBtn.addEventListener("click", copyResult);
 
-  // Копирование результата для отправки учителю
-  copyBtn.addEventListener('click', function() {
-    var summaryText =
-      'Тест: Русский язык, 4 класс — Правописание безударных окончаний имён существительных
-' +
-      'Ученик: ' + state.studentName + '
-' +
-      'Результат: ' + state.score + ' из ' + TOTAL_QUESTIONS + ' (' + state.percent + '%)
-' +
-      'Рекомендуемая оценка: ' + state.grade + '
-' +
-      'Дата и время: ' + state.finishedAt;
+      renderQuestions();
 
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(summaryText).then(function() {
-        copyStatus.textContent = '✅ Результат скопирован! Вставьте его в сообщение учителю.';
-      }).catch(function() {
-        fallbackCopy(summaryText);
-      });
-    } else {
-      fallbackCopy(summaryText);
-    }
-  });
-
-  function fallbackCopy(text) {
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand('copy');
-      copyStatus.textContent = '✅ Результат скопирован! Вставьте его в сообщение учителю.';
-    } catch (e) {
-      copyStatus.textContent = 'Не удалось скопировать автоматически. Сделайте скриншот карточки.';
-    }
-    document.body.removeChild(ta);
-  }
-})();
-</script>
+      try {
+        var saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          var parsed = JSON.parse(saved);
+          state.finished = true;
+          nameInput.value = parsed.name || "";
+          nameInput.disabled = true;
+          startBtn.disabled = true;
+          startBtn.textContent = "Пройдено";
+          helperText.style.display = "none";
+          lockedNotice.style.display = "block";
+          showSummary(parsed);
+        }
+      } catch (err) {}
+    })();
+  </script>
 </body>
 </html>
