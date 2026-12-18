@@ -211,10 +211,51 @@
       display: block;
     }
     .result-title {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 700;
       color: #0f172a;
+      margin-bottom: 14px;
+    }
+    .score-banner {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 1.5px solid #93c5fd;
+      border-radius: 14px;
+      padding: 18px 20px;
       margin-bottom: 16px;
+      text-align: center;
+    }
+    .score-banner-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e40af;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .score-banner-main {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+    .score-banner-sub {
+      font-size: 14px;
+      color: #334155;
+      margin-top: 4px;
+    }
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background-color: #cbd5e1;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: #1d4ed8;
+      width: 0%;
+      transition: width 0.5s ease;
     }
     .result-grid {
       display: grid;
@@ -257,7 +298,7 @@
     <div class="card">
       <div class="badge">Русский язык • 4 класс</div>
       <h1>Правописание безударных окончаний имён существительных</h1>
-      <div class="subtitle">10 вопросов с мгновенной проверкой правила • Одна попытка</div>
+      <div class="subtitle">10 вопросов с мгновенной проверкой правила • Строго одна попытка</div>
     </div>
 
     <div class="card">
@@ -268,24 +309,32 @@
       </div>
       <div id="helperText" class="helper-text">Сначала укажите фамилию и имя, затем нажмите «Начать тест».</div>
       <div id="nameError" class="error-msg">Пожалуйста, введите фамилию и имя ученика, чтобы открыть доступ к вопросам.</div>
-      <div id="lockedNotice" class="locked-notice">Тест уже пройден. Повторное прохождение на этом устройстве недоступно.</div>
+      <div id="lockedNotice" class="locked-notice">Тест уже пройден. Повторное прохождение на этом устройстве заблокировано.</div>
     </div>
 
     <div id="questionsContainer"></div>
 
     <div id="resultCard" class="card result-card">
-      <div class="result-title">📋 Итоговая карточка результата</div>
+      <div class="result-title">📋 Итоговый результат теста</div>
+      <div class="score-banner">
+        <div class="score-banner-label">Ваш результат</div>
+        <div class="score-banner-main" id="resBannerMain">0 из 10 (0%)</div>
+        <div class="score-banner-sub" id="resBannerSub">Правильных ответов: 0 из 10 вопросов</div>
+        <div class="progress-wrap">
+          <div class="progress-fill" id="resProgressFill"></div>
+        </div>
+      </div>
       <div class="result-grid">
         <div class="result-item">
           <div class="result-label">Ученик:</div>
           <div class="result-value" id="resName">—</div>
         </div>
         <div class="result-item">
-          <div class="result-label">Правильных ответов:</div>
+          <div class="result-label">Количество правильных ответов:</div>
           <div class="result-value" id="resScore">—</div>
         </div>
         <div class="result-item">
-          <div class="result-label">Процент выполнения:</div>
+          <div class="result-label">Процентное соотношение:</div>
           <div class="result-value" id="resPercent">—</div>
         </div>
         <div class="result-item">
@@ -293,7 +342,7 @@
           <div class="result-value" id="resGrade">—</div>
         </div>
         <div class="result-item" style="grid-column: 1 / -1;">
-          <div class="result-label">Дата и время:</div>
+          <div class="result-label">Дата и время выполнения:</div>
           <div class="result-value" id="resDate">—</div>
         </div>
       </div>
@@ -304,7 +353,7 @@
 
   <script>
     (function () {
-      var STORAGE_KEY = "rus_4klass_okonchaniya_result_v1";
+      var STORAGE_KEY = "rus_4klass_okonchaniya_strict_v1";
 
       var questions = [
         {
@@ -423,8 +472,10 @@
         started: false,
         finished: false,
         studentName: "",
+        answers: {},
         answeredCount: 0,
-        correctCount: 0
+        correctCount: 0,
+        summary: null
       };
 
       var nameInput = document.getElementById("studentName");
@@ -436,6 +487,12 @@
       var resultCard = document.getElementById("resultCard");
       var copyBtn = document.getElementById("copyBtn");
       var copyStatus = document.getElementById("copyStatus");
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {}
+      }
 
       function renderQuestions() {
         questionsContainer.innerHTML = "";
@@ -456,21 +513,45 @@
           var grid = document.createElement("div");
           grid.className = "options-grid";
 
+          var savedChoice = state.answers.hasOwnProperty(i) ? state.answers[i] : null;
+
           for (var j = 0; j < q.options.length; j++) {
             var btn = document.createElement("button");
             btn.type = "button";
             btn.className = "option-btn";
             btn.textContent = q.options[j];
-            btn.disabled = !state.started;
+            btn.disabled = !state.started || savedChoice !== null || state.finished;
             btn.setAttribute("data-q", i);
             btn.setAttribute("data-opt", j);
             btn.addEventListener("click", handleOptionClick);
+
+            if (savedChoice !== null) {
+              if (j === savedChoice && savedChoice === q.correct) {
+                btn.classList.add("correct");
+              } else if (j === savedChoice && savedChoice !== q.correct) {
+                btn.classList.add("wrong");
+              } else if (j === q.correct) {
+                btn.classList.add("correct");
+              }
+            }
+
             grid.appendChild(btn);
           }
 
           var exp = document.createElement("div");
           exp.className = "explanation";
           exp.id = "q-exp-" + i;
+
+          if (savedChoice !== null) {
+            card.setAttribute("data-answered", "true");
+            if (savedChoice === q.correct) {
+              exp.className = "explanation correct";
+              exp.textContent = "✅ Верно! " + q.rule;
+            } else {
+              exp.className = "explanation wrong";
+              exp.textContent = "❌ Ошибка. " + q.rule;
+            }
+          }
 
           card.appendChild(qNum);
           card.appendChild(qText);
@@ -481,7 +562,7 @@
       }
 
       function startTest() {
-        if (state.finished) return;
+        if (state.started || state.finished) return;
         var val = nameInput.value.trim();
         if (val.length < 2) {
           nameError.style.display = "block";
@@ -491,11 +572,12 @@
         nameError.style.display = "none";
         state.started = true;
         state.studentName = val;
+        saveProgress();
 
         nameInput.disabled = true;
         startBtn.disabled = true;
         startBtn.textContent = "Тест идёт";
-        helperText.textContent = "Ученик: " + val + ". Выбирайте правильный вариант в каждом вопросе.";
+        helperText.textContent = "Ученик: " + val + ". Попытка активирована — выбирайте правильный вариант в каждом вопросе.";
 
         var cards = document.querySelectorAll(".question-card");
         for (var i = 0; i < cards.length; i++) {
@@ -526,6 +608,9 @@
         var exp = document.getElementById("q-exp-" + qIndex);
         var isCorrect = optIndex === q.correct;
 
+        state.answers[qIndex] = optIndex;
+        state.answeredCount++;
+
         if (isCorrect) {
           btn.classList.add("correct");
           exp.className = "explanation correct";
@@ -538,7 +623,8 @@
           exp.textContent = "❌ Ошибка. " + q.rule;
         }
 
-        state.answeredCount++;
+        saveProgress();
+
         if (state.answeredCount === questions.length) {
           finishTest();
         }
@@ -561,6 +647,10 @@
       }
 
       function showSummary(data) {
+        document.getElementById("resBannerMain").textContent = data.score + " из " + data.total + " (" + data.percent + "%)";
+        document.getElementById("resBannerSub").textContent = "Верно выполнено " + data.score + " из " + data.total + " заданий (" + data.percent + "% правильных ответов)";
+        document.getElementById("resProgressFill").style.width = data.percent + "%";
+
         document.getElementById("resName").textContent = data.name;
         document.getElementById("resScore").textContent = data.score + " из " + data.total;
         document.getElementById("resPercent").textContent = data.percent + "%";
@@ -580,23 +670,30 @@
           grade: getGrade(percent),
           date: formatDate(new Date())
         };
-
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(resultData));
-        } catch (err) {}
+        state.summary = resultData;
+        saveProgress();
 
         startBtn.textContent = "Завершено";
+        helperText.style.display = "none";
+        lockedNotice.style.display = "block";
         showSummary(resultData);
         resultCard.scrollIntoView({ behavior: "smooth", block: "center" });
       }
 
       function copyResult() {
         var text =
-          "Тест: Правописание безударных окончаний имён существительных (4 класс)\n" +
-          "Ученик: " + document.getElementById("resName").textContent + "\n" +
-          "Правильных ответов: " + document.getElementById("resScore").textContent + "\n" +
-          "Процент выполнения: " + document.getElementById("resPercent").textContent + "\n" +
-          "Рекомендуемая оценка: " + document.getElementById("resGrade").textContent + "\n" +
+          "Тест: Правописание безударных окончаний имён существительных (4 класс)
+" +
+          "Ученик: " + document.getElementById("resName").textContent + "
+" +
+          "Результат: " + document.getElementById("resBannerMain").textContent + "
+" +
+          "Правильных ответов: " + document.getElementById("resScore").textContent + "
+" +
+          "Процент выполнения: " + document.getElementById("resPercent").textContent + "
+" +
+          "Рекомендуемая оценка: " + document.getElementById("resGrade").textContent + "
+" +
           "Дата и время: " + document.getElementById("resDate").textContent;
 
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -632,22 +729,30 @@
       });
       copyBtn.addEventListener("click", copyResult);
 
-      renderQuestions();
-
       try {
         var saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           var parsed = JSON.parse(saved);
-          state.finished = true;
-          nameInput.value = parsed.name || "";
-          nameInput.disabled = true;
-          startBtn.disabled = true;
-          startBtn.textContent = "Пройдено";
-          helperText.style.display = "none";
-          lockedNotice.style.display = "block";
-          showSummary(parsed);
+          if (parsed && parsed.started) {
+            state = parsed;
+            nameInput.value = state.studentName || "";
+            nameInput.disabled = true;
+            startBtn.disabled = true;
+
+            if (state.finished && state.summary) {
+              startBtn.textContent = "Пройдено";
+              helperText.style.display = "none";
+              lockedNotice.style.display = "block";
+              showSummary(state.summary);
+            } else {
+              startBtn.textContent = "Тест идёт";
+              helperText.textContent = "Ученик: " + state.studentName + ". Продолжите прохождение теста (отвечено " + state.answeredCount + " из " + questions.length + ").";
+            }
+          }
         }
       } catch (err) {}
+
+      renderQuestions();
     })();
   </script>
 </body>
