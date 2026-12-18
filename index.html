@@ -353,7 +353,7 @@
 
   <script>
     (function () {
-      var STORAGE_KEY = "rus_4klass_okonchaniya_strict_v1";
+      var STORAGE_KEY = "rus_4klass_okonchaniya_strict_v4";
 
       var questions = [
         {
@@ -682,18 +682,12 @@
 
       function copyResult() {
         var text =
-          "Тест: Правописание безударных окончаний имён существительных (4 класс)
-" +
-          "Ученик: " + document.getElementById("resName").textContent + "
-" +
-          "Результат: " + document.getElementById("resBannerMain").textContent + "
-" +
-          "Правильных ответов: " + document.getElementById("resScore").textContent + "
-" +
-          "Процент выполнения: " + document.getElementById("resPercent").textContent + "
-" +
-          "Рекомендуемая оценка: " + document.getElementById("resGrade").textContent + "
-" +
+          "Тест: Правописание безударных окончаний имён существительных (4 класс)\n" +
+          "Ученик: " + document.getElementById("resName").textContent + "\n" +
+          "Результат: " + document.getElementById("resBannerMain").textContent + "\n" +
+          "Правильных ответов: " + document.getElementById("resScore").textContent + "\n" +
+          "Процент выполнения: " + document.getElementById("resPercent").textContent + "\n" +
+          "Рекомендуемая оценка: " + document.getElementById("resGrade").textContent + "\n" +
           "Дата и время: " + document.getElementById("resDate").textContent;
 
         if (navigator.clipboard && navigator.clipboard.writeText) {
